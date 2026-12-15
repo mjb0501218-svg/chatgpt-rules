@@ -1,5 +1,9 @@
 # ChatGPT Rules · 少问几轮
 
+**[打开在线规则生成器](https://mjb0501218-svg.github.io/chatgpt-rules/)** · 免登录 · 36 种组合 · 支持手机
+
+[Open the generator](https://mjb0501218-svg.github.io/chatgpt-rules/) and select English under 规则语言 for English output.
+
 把常用的回答偏好写一次。适合在手机上直接复制，也可以按场景生成自己的版本。
 
 **先试一次**　复制下方规则，和你的问题一起发送。觉得好用，再放进 ChatGPT 自定义指令。
@@ -28,7 +32,7 @@ Lead with the answer. Keep simple replies to three sentences when practical. For
 
 ## 自定义生成器
 
-下载 [index.html](index.html) 后用浏览器打开。无需安装、账号或 API 密钥。选择场景、长短和语言后复制结果。页面在本地生成文本，不发起网络请求。GitHub 文件页显示源码，手机上也可以直接复制本页规则。
+也可下载 [index.html](index.html) 后用浏览器打开。无需安装、账号或 API 密钥。选择场景、长短和语言后复制结果。页面在本地生成文本，不发起网络请求。GitHub 文件页显示源码，手机上也可以直接复制本页规则。
 
 ## 怎样判断有没有帮助
 
