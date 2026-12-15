@@ -1,8 +1,8 @@
 # 少问几轮 · ChatGPT & Codex Rules
 
-**[打开在线规则生成器](https://mjb0501218-svg.github.io/chatgpt-rules/)** · 免登录 · 72 种单条组合 · 手机与电脑
+**[打开 V3 规则工作台](https://mjb0501218-svg.github.io/chatgpt-rules/?v=3)** · 免登录 · 72 种单条组合 · 手机与电脑
 
-[Open the generator](https://mjb0501218-svg.github.io/chatgpt-rules/) and select English in the language menu for English output.
+[Open the generator](https://mjb0501218-svg.github.io/chatgpt-rules/?v=3) and select English in the language menu for English output.
 
 把常用的回答偏好写一次。适合在手机上直接复制，也可以按场景生成自己的版本。
 
@@ -32,9 +32,9 @@ Lead with the answer. Keep simple replies to three sentences when practical. For
 
 ## Codex 项目规则
 
-**[打开 Codex 规则库](https://mjb0501218-svg.github.io/chatgpt-rules/#codex)**
+**[打开 Codex 规则库](https://mjb0501218-svg.github.io/chatgpt-rules/?v=3#codex)**
 
-单独预览或勾选多条后合并。六个模块覆盖仓库通用规范、Bug 修复、代码审查、响应式前端、重构和测试。下载前可编辑，例如补充仓库实际使用的测试命令。
+先选主场景，再点选附加模块，编辑区会实时合并。每个组合有独立的临时草稿，刷新前请复制或下载。六个模块覆盖仓库通用规范、Bug 修复、代码审查、响应式前端、重构和测试。下载前可编辑，例如补充仓库实际使用的测试命令。
 
 把下载的 AGENTS.md 放进项目根目录。已有文件时请先对比合并。子目录可添加更具体的约定，同一目录的 AGENTS.override.md 优先。详见 [Codex 官方文档](https://developers.openai.com/codex/guides/agents-md/)。
 
