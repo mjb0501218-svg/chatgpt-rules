@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>少问几轮 · ChatGPT Rules</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#123d35;font:16px/1.6 system-ui,sans-serif}main{max-width:660px;margin:auto;padding:36px 18px}header{font:bold 13px monospace;letter-spacing:2px}h1{font-size:36px;margin:18px 0 0}p{margin:4px 0 22px}section{background:white;border-radius:22px;padding:20px;box-shadow:0 6px 28px #143c3010}select,button,textarea{font:inherit;border-radius:12px;padding:12px;width:100%;color:inherit;background:#fafbf8;border:1px solid #c9d5cd;margin:5px 0 14px}label{display:block;font-weight:600}div{display:grid;grid-template-columns:1fr 1fr;gap:12px}textarea{resize:vertical;display:block}button{background:#11604c;color:white;font-weight:bold;cursor:pointer;margin:0;border:none}small,output{display:block;margin-top:12px;color:#526961}output{font-size:14px;min-height:23px}span{float:right;font-weight:400;font-size:14px}
+</style>
+<main><header>CHATGPT RULES / 01</header><h1>少问几轮</h1><p>选好偏好，复制到聊天框或自定义指令。</p>
+<section><label>使用场景<select id="scene"><option>日常问答</option><option>学习辅导</option><option>写作润色</option><option>编程排错</option><option>选购比较</option><option>长对话交接</option></select></label>
+<div><label>回答长度<select id="size"><option>精简</option><option>均衡</option><option>详细</option></select></label>
+<label>规则语言<select id="lang"><option>中文</option><option>English</option></select></label></div>
+<label><span id="count"></span>生成的规则<textarea id="result" readonly rows="8"></textarea></label>
+<button id="copy">复制规则</button><output id="status" role="status"></output></section>
+<small>本地生成，无需登录。目标是减少重复追问，无法提高账户额度。</small></main>
+<script>
+function build(scene,size,lang){
+const base=['先给结论，沿用已知条件。仅当缺失信息会改变答案时集中提问，否则说明必要假设后继续。保留重要风险提示，标明未经验证的内容。','Lead with the answer and reuse known details. Group questions only when missing information changes the result. Otherwise state necessary assumptions and proceed. Keep essential warnings and flag unverified claims.']
+const lengths=[['简单问题尽量三句话内答完，复杂问题保留关键步骤。','给出关键依据和一个具体例子，省略重复总结。','分步解释依据、适用条件和常见错误，最后给出检查方法。'],['Aim for three sentences on simple questions. Keep key steps for complex ones.','Include key evidence and one concrete example. Skip repetitive summaries.','Explain reasoning, conditions and common errors step by step. Include a way to check the result.']]
+const modes=[['优先给出能直接使用的答案。','用简单例子讲原理，再出一道同类题，等我回答后纠错。','先给可发送的成稿，保留原意和数字，缺失事实用方括号标出。','给最小可运行修改和验证命令，区分实际运行结果与预期结果。','在预算内先推荐一个方案，说明最大取舍和价格依据。','当我说“交接”时，只列目标、已确认条件、已完成事项和下一步。'],['Give a directly usable answer.','Teach with a simple example, then give a similar exercise. Wait for my answer before correcting it.','Give a ready-to-send draft first. Preserve meaning and numbers. Mark missing facts in brackets.','Give a minimal runnable fix and a verification command. Separate observed and expected results.','Recommend one option within budget. Explain the main trade-off and the basis for the price.','When I say “handoff”, list only the goal, confirmed constraints, completed work and next step.']]
+return [base[lang],lengths[lang][size],modes[lang][scene]].join(lang?' ':'')
+}
+const el=id=>document.getElementById(id), fields=['scene','size','lang'].map(el), box=el('result'), msg=el('status')
+function render(){box.value=build(...fields.map(f=>f.selectedIndex));el('count').textContent=Array.from(box.value).length+' 字符';msg.textContent=''}
+fields.forEach(f=>f.onchange=render)
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(box.value);msg.textContent='已复制，可以粘贴了。'}catch{box.focus();box.select();box.setSelectionRange(0,box.value.length);msg.textContent='浏览器限制了自动复制，请长按上方文字，选择“拷贝”。'}}
+render()
+</script></html>
