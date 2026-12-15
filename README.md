@@ -1,8 +1,8 @@
-# ChatGPT Rules · 少问几轮
+# 少问几轮 · ChatGPT & Codex Rules
 
-**[打开在线规则生成器](https://mjb0501218-svg.github.io/chatgpt-rules/)** · 免登录 · 36 种组合 · 支持手机
+**[打开在线规则生成器](https://mjb0501218-svg.github.io/chatgpt-rules/)** · 免登录 · 72 种单条组合 · 手机与电脑
 
-[Open the generator](https://mjb0501218-svg.github.io/chatgpt-rules/) and select English under 规则语言 for English output.
+[Open the generator](https://mjb0501218-svg.github.io/chatgpt-rules/) and select English in the language menu for English output.
 
 把常用的回答偏好写一次。适合在手机上直接复制，也可以按场景生成自己的版本。
 
@@ -30,7 +30,19 @@
 Lead with the answer. Keep simple replies to three sentences when practical. For complex tasks, keep essential steps and evidence. Reuse context and group only questions that materially change the result. State minor assumptions and proceed. Preserve important checks and flag uncertainty.
 ```
 
+## Codex 项目规则
+
+**[打开 Codex 规则库](https://mjb0501218-svg.github.io/chatgpt-rules/#codex)**
+
+单独预览或勾选多条后合并。六个模块覆盖仓库通用规范、Bug 修复、代码审查、响应式前端、重构和测试。下载前可编辑，例如补充仓库实际使用的测试命令。
+
+把下载的 AGENTS.md 放进项目根目录。已有文件时请先对比合并。子目录可添加更具体的约定，同一目录的 AGENTS.override.md 优先。详见 [Codex 官方文档](https://developers.openai.com/codex/guides/agents-md/)。
+
+**Example workflow** · Open Codex, select English, check the modules you need, merge and review the text. Download AGENTS.md and integrate it with existing project instructions.
+
 ## 自定义生成器
+
+12 个场景 × 3 种回答长度 × 2 种规则语言。可搜索、收藏和编辑，只有收藏编号会保存在当前浏览器。
 
 也可下载 [index.html](index.html) 后用浏览器打开。无需安装、账号或 API 密钥。选择场景、长短和语言后复制结果。页面在本地生成文本，不发起网络请求。GitHub 文件页显示源码，手机上也可以直接复制本页规则。
 
