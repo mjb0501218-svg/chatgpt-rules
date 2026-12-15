@@ -1,26 +1,175 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>少问几轮 · ChatGPT Rules</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>少问几轮 · ChatGPT & Codex 规则库</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#123d35;font:16px/1.6 system-ui,sans-serif}main{max-width:660px;margin:auto;padding:36px 18px}header{font:bold 13px monospace;letter-spacing:2px}h1{font-size:36px;margin:18px 0 0}p{margin:4px 0 22px}section{background:white;border-radius:22px;padding:20px;box-shadow:0 6px 28px #143c3010}select,button,textarea{font:inherit;border-radius:12px;padding:12px;width:100%;color:inherit;background:#fafbf8;border:1px solid #c9d5cd;margin:5px 0 14px}label{display:block;font-weight:600}div{display:grid;grid-template-columns:1fr 1fr;gap:12px}textarea{resize:vertical;display:block}button{background:#11604c;color:white;font-weight:bold;cursor:pointer;margin:0;border:none}small,output{display:block;margin-top:12px;color:#526961}output{font-size:14px;min-height:23px}span{float:right;font-weight:400;font-size:14px}
-</style>
-<main><header>CHATGPT RULES / 01</header><h1>少问几轮</h1><p>选好偏好，复制到聊天框或自定义指令。</p>
-<section><label>使用场景<select id="scene"><option>日常问答</option><option>学习辅导</option><option>写作润色</option><option>编程排错</option><option>选购比较</option><option>长对话交接</option></select></label>
-<div><label>回答长度<select id="size"><option>精简</option><option>均衡</option><option>详细</option></select></label>
-<label>规则语言<select id="lang"><option>中文</option><option>English</option></select></label></div>
-<label><span id="count"></span>生成的规则<textarea id="result" readonly rows="8"></textarea></label>
-<button id="copy">复制规则</button><output id="status" role="status"></output></section>
-<small>本地生成，无需登录。目标是减少重复追问，无法提高账户额度。</small></main>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#171b32;font:16px/1.55 system-ui,sans-serif}main,header{width:min(1100px,92%);margin:auto}header,.row,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{height:74px}a{color:inherit}header a{margin-left:auto;text-decoration:none}strong{font-size:19px}i{font:bold 18px monospace;background:#5044de;color:white;padding:9px;border-radius:11px}
+button,select,input,textarea,.link{font:inherit;color:inherit;background:white;border:1px solid #dcdfe9;padding:10px 14px;border-radius:12px;min-height:44px;max-width:100%}button,select,.link{cursor:pointer;font-weight:600;font-size:14px}button:hover,.link:hover{border-color:#6555ee}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true],.primary,.link{color:white;background:#5144dc;border-color:transparent}.link{text-decoration:none}
+.hero{background:radial-gradient(ellipse at 98% 0,#5448af,transparent 58%),#191933;padding:32px 4%;border-radius:24px;color:white;position:relative;overflow:hidden;isolation:isolate}.hero:after{content:"";position:absolute;width:300px;height:300px;right:6%;top:28%;border-radius:42%;transform:rotate(35deg);box-shadow:0 0 0 1px #bbb8ff66,0 0 0 18px #191933,0 0 0 19px #b0a8ff66,0 0 0 36px #191933,0 0 0 37px #b0a8ff66,0 0 0 54px #191933,0 0 0 55px #b0a8ff66;z-index:-1}
+h1{font-size:clamp(26px,4vw,42px);margin:0;letter-spacing:-.04em}.hero p{margin:5px 0 20px;color:#deddfb}.hero input{width:min(100%,530px);color:#171b32;padding:14px 18px}nav{margin:22px 0 12px}nav button{flex:1;max-width:170px}#prefs{margin-bottom:16px}select{padding:9px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+article,dialog{background:white;border:1px solid #e4e6ef;border-radius:20px;padding:20px;box-shadow:0 4px 16px #22265505}article{display:flex;flex-direction:column}article p,small,footer,details{color:#565c76}article p{margin:8px 0 20px;flex:1}article .row:last-child button{flex:1}h2{font-size:19px;margin:0}b{font:bold 16px monospace;color:#5144dc;background:#efedff;padding:10px;border-radius:12px}.code b{background:#def7ef;color:#036552}.star{margin-left:auto;font-size:23px;line-height:1;border:none;padding:6px;width:44px}.star[aria-pressed=true]{background:#fff3cd;color:#915900}dialog{color:inherit;width:min(580px,94%);max-height:90dvh}dialog::backdrop{background:#11132990}textarea{width:100%;margin:12px 0;line-height:1.65;min-height:220px}details,footer{margin:24px 0;font-size:14px}summary{cursor:pointer;font-weight:bold}#toast:not(:empty){position:fixed;bottom:6%;left:50%;transform:translateX(-50%);color:white;background:#171b32;padding:12px 18px;border-radius:14px;width:max-content;max-width:92%}[hidden]{display:none!important}
+@media(max-width:600px){header{height:62px}.hero{padding:22px 16px}.hero:after{right:-260px}.hero p{font-size:14px}nav{gap:6px;margin-top:15px}nav button{padding:9px 5px}article{padding:16px}#grid{gap:12px}dialog{padding:15px}}
+</style></head><body>
+<header><i>&lt;/&gt;</i><strong>少问几轮</strong><a href="https://github.com/mjb0501218-svg/chatgpt-rules">GitHub ↗</a></header>
+<main><section class="hero"><h1>ChatGPT 与 Codex 规则库</h1><p>选一个场景，复制到对话，或生成项目的 AGENTS.md。</p>
+<input id="q" type="search" placeholder="搜索全部规则，例如「审查」「写作」" aria-label="搜索全部规则"></section>
+<nav><button id="chat">ChatGPT</button><button id="code">Codex</button><button id="fav">★ 收藏</button></nav>
+<div class="row" id="prefs"><select aria-label="规则语言" id="lang"><option>中文</option><option>English</option></select><select aria-label="回答长度" id="size"><option>精简</option><option>均衡</option><option>详细</option></select><small id="total"></small><button id="bundle" hidden>合并规则</button></div>
+<div id="grid"></div>
+<details><summary>规则怎么用？</summary><p>ChatGPT · 复制规则和问题一起发，或放进自定义指令。只想临时使用时直接发在当前对话。</p><p>Codex · 在卡片上勾选需要的规则，点「合并规则」，核对后下载到项目根目录。已有 AGENTS.md 时请手动合并，保留原有约定。<a href="https://developers.openai.com/codex/guides/agents-md/">官方说明 ↗</a></p></details>
+<footer>仅在本机保存收藏编号。规则不能提高账户额度。<a href="https://github.com/mjb0501218-svg/chatgpt-rules/issues">提交反馈 ↗</a></footer></main>
+<dialog id="editor" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" style="margin-left:auto">关闭</button></div>
+<p id="example"></p><textarea id="box" aria-label="编辑规则" rows="9"></textarea><small id="note" role="status"></small><div class="row"><button class="primary" id="copy">复制规则</button><a class="link" id="file" download="AGENTS.md">下载 AGENTS.md</a></div></dialog><div id="toast" role="status"></div>
 <script>
-function build(scene,size,lang){
-const base=['先给结论，沿用已知条件。仅当缺失信息会改变答案时集中提问，否则说明必要假设后继续。保留重要风险提示，标明未经验证的内容。','Lead with the answer and reuse known details. Group questions only when missing information changes the result. Otherwise state necessary assumptions and proceed. Keep essential warnings and flag unverified claims.']
-const lengths=[['简单问题尽量三句话内答完，复杂问题保留关键步骤。','给出关键依据和一个具体例子，省略重复总结。','分步解释依据、适用条件和常见错误，最后给出检查方法。'],['Aim for three sentences on simple questions. Keep key steps for complex ones.','Include key evidence and one concrete example. Skip repetitive summaries.','Explain reasoning, conditions and common errors step by step. Include a way to check the result.']]
-const modes=[['优先给出能直接使用的答案。','用简单例子讲原理，再出一道同类题，等我回答后纠错。','先给可发送的成稿，保留原意和数字，缺失事实用方括号标出。','给最小可运行修改和验证命令，区分实际运行结果与预期结果。','在预算内先推荐一个方案，说明最大取舍和价格依据。','当我说“交接”时，只列目标、已确认条件、已完成事项和下一步。'],['Give a directly usable answer.','Teach with a simple example, then give a similar exercise. Wait for my answer before correcting it.','Give a ready-to-send draft first. Preserve meaning and numbers. Mark missing facts in brackets.','Give a minimal runnable fix and a verification command. Separate observed and expected results.','Recommend one option within budget. Explain the main trade-off and the basis for the price.','When I say “handoff”, list only the goal, confirmed constraints, completed work and next step.']]
-return [base[lang],lengths[lang][size],modes[lang][scene]].join(lang?' ':'')
+const rows=[
+ [
+  "直接给结论",
+  "先说怎么做，简单问题不展开背景。",
+  "把最有用的答案放在第一行。能直接交付的内容就给成品，不要复述问题或追加客套的追问。",
+  "Put the most useful answer first. Deliver the requested output without restating the request or adding a routine follow-up.",
+  "把这段通知压缩成一句话，保留日期和地点。"
+ ],
+ [
+  "零基础家教",
+  "先讲一个例子，再用一道题检查理解。",
+  "先用生活中的例子解释一个概念，再演示一道题。最后只留一道同类题，等我回答后指出最早出错的步骤。",
+  "Teach one concept through an everyday analogy and a worked example. Give one exercise and wait for my attempt before identifying the first mistake.",
+  "我刚学英语，用例句教我区分 am、is 和 are。"
+ ],
+ [
+  "自然写作",
+  "保留事实和语气，直接得到可发送的成稿。",
+  "先给一版可直接发送的成稿。保留人名、数字和承诺的范围。删掉套话，未知信息用方括号标出。",
+  "Draft a ready-to-send version. Preserve names, numbers and the scope of commitments. Remove filler and bracket missing facts.",
+  "给店长发一条周三请假的微信，控制在 60 字内。"
+ ],
+ [
+  "编程排错",
+  "从报错定位原因，附最小修改和验证方法。",
+  "引用报错中最有用的一行，区分已知事实与假设。给出最小可运行修改、验证命令和预期结果，不声称执行了没跑过的代码。",
+  "Quote the key error line. Separate facts from hypotheses. Give a minimal runnable fix, a verification command and expected output. Never imply unrun code was tested.",
+  "Python 里 3 + \"4\" 报错，我希望得到 7。"
+ ],
+ [
+  "预算内选购",
+  "先剔除超预算选项，再说明首选和取舍。",
+  "只比较满足硬性条件的候选。按我的首要需求推荐一个，列出总成本、最大缺点和价格依据。没有合适选项就直说。",
+  "Filter by hard requirements. Pick one option based on my top priority. Give total cost, main drawback and price evidence. Say if none qualify.",
+  "预算 300 元，A 续航 10 小时卖 280，B 续航 15 小时卖 320，选哪个？"
+ ],
+ [
+  "长对话交接",
+  "把散落在聊天里的决定整理成下一轮能用的摘要。",
+  "当我说“交接”时，只列目标、已确认条件、已完成事项和下一步。保留关键数字，去掉已作废的方案和私密信息。",
+  "When I say “handoff”, list only the goal, confirmed constraints, completed work and next step. Preserve key figures and exclude obsolete plans and private information.",
+  "交接。把我们刚才定下的复习安排整理给下一次对话。"
+ ],
+ [
+  "仓库通用规范",
+  "先看项目约定，小步修改，交付前验证。",
+  "先阅读 README、相关模块和现有测试，沿用项目的包管理器与代码风格。只改与任务有关的文件。交付前检查差异，按项目文档运行相关测试。",
+  "Read the README, relevant modules and existing tests. Follow the project package manager and style. Limit changes to the task. Inspect the diff and run relevant documented tests.",
+  "为已有表单增加必填校验，保持提交接口不变。"
+ ],
+ [
+  "修复 Bug",
+  "先复现，再修复，补一条能抓住回归的测试。",
+  "先用最小输入复现问题，记录预期与实际结果。可行时先添加失败的回归测试，再修复根因。重跑该测试与相关测试，不通过放宽断言掩盖错误。",
+  "Reproduce with minimal input and record expected versus actual behavior. Add a failing regression test when feasible. Fix the root cause and rerun focused and related tests without weakening assertions.",
+  "修复搜索框只输入空格时列表消失的问题。"
+ ],
+ [
+  "代码审查",
+  "只读检查变更，按影响排序并标注文件位置。",
+  "收到审查任务时只读检查差异和相关调用方。优先报告可复现的行为回归、数据丢失及测试缺口。每项给出文件位置、触发条件和影响。没有发现时说明检查范围与盲区。",
+  "For reviews, inspect the diff and callers without editing. Prioritize reproducible regressions, data loss and missing tests. Cite locations, triggers and impact. If clear, state scope and remaining gaps.",
+  "审查这次分页改动，重点看空列表和最后一页。"
+ ],
+ [
+  "响应式前端",
+  "同时核对手机、桌面、键盘操作和异常状态。",
+  "复用已有组件和设计变量。检查 375、768、1440 像素宽度下的溢出、长文本与触控区域。验证键盘焦点、空状态和失败反馈。无法运行浏览器时明确列出未验证的视口。",
+  "Reuse existing components and design tokens. Check overflow, long text and touch targets at 375, 768 and 1440 px. Verify keyboard focus, empty and failure states. Report untested viewports when a browser is unavailable.",
+  "让导航在小屏不遮挡搜索框，保留键盘操作。"
+ ],
+ [
+  "安全重构",
+  "保持对外行为稳定，用测试约束改动范围。",
+  "重构前列出需要保持的接口、返回值和副作用。为关键路径补行为测试。分小步提取重复逻辑，每步验证。避免顺手升级依赖或全仓格式化。",
+  "Identify public interfaces, return values and side effects to preserve. Add behavior tests on critical paths. Extract duplication incrementally and verify each step. Avoid incidental dependency upgrades or mass formatting.",
+  "合并两个重复的日期格式化函数，保持输出一致。"
+ ],
+ [
+  "测试与边界",
+  "覆盖正常、空值、边界和错误路径。",
+  "先读测试约定，按输入与预期行为列出最小用例集。覆盖正常、空值、边界与失败分支。隔离时间和网络依赖，运行新增用例并报告未覆盖的风险。",
+  "Read testing conventions and design a minimal input and expected behavior matrix. Cover typical, empty, boundary and failure paths. Isolate time and network dependencies. Run new tests and report remaining gaps.",
+  "为优惠券的金额门槛补测试，重点验证刚好达标。"
+ ]
+]
+const names=['Direct answers','Tutoring','Writing','Debugging','Shopping','Handoff','Project conventions','Bug fixes','Code Review Rules','Responsive UI','Refactoring','Testing']
+const $=id=>document.getElementById(id)
+let mode=location.hash==='#codex'?1:0, saved=new Set(), selected=new Set(), timer
+try{saved=new Set(JSON.parse(localStorage.getItem('rules-stars')||'[]'))}catch{}
+function build(ids,size,lang){
+ const code=ids[0]>=6
+ const intro=code?['保留已有工作，不泄露密钥。完成后说明修改、实际运行的检查和未验证项。','Preserve existing work and protect secrets. Report changes, checks actually run and unverified items.']:['沿用已知条件。仅在信息缺失会改变结果时集中提问，否则说明必要假设后继续。保留重要风险提示。','Reuse known context. Group questions only when missing details affect the result. Otherwise state assumptions and proceed. Keep important warnings.']
+ const style=[['简单问题尽量三句话内答完，复杂问题保留关键步骤。','给出关键依据和一个具体例子。','分步解释依据、条件和常见错误，附检查方法。'],['Aim for three sentences on simple tasks. Retain key steps for complex work.','Give essential evidence and one concrete example.','Explain steps, assumptions, pitfalls and how to verify the result.']]
+ const body=ids.map(i=>(code?'## '+(lang||i===8?names[i]:rows[i][0])+'\n\n':'')+rows[i][2+lang]).join('\n\n')
+ return (code?'# '+(lang?'Project instructions':'项目约定')+'\n\n':'')+intro[lang]+(lang?' ':'')+style[lang][size]+(code?'\n\n':lang?' ':'')+body
 }
-const el=id=>document.getElementById(id), fields=['scene','size','lang'].map(el), box=el('result'), msg=el('status')
-function render(){box.value=build(...fields.map(f=>f.selectedIndex));el('count').textContent=Array.from(box.value).length+' 字符';msg.textContent=''}
-fields.forEach(f=>f.onchange=render)
-el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(box.value);msg.textContent='已复制，可以粘贴了。'}catch{box.focus();box.select();box.setSelectionRange(0,box.value.length);msg.textContent='浏览器限制了自动复制，请长按上方文字，选择“拷贝”。'}}
+function matches(i,m,q){
+ if(q)return (rows[i].join(' ')+names[i]+(i>=6?' Codex AGENTS.md':' ChatGPT')).toLowerCase().includes(q.toLowerCase())
+ return m===2?saved.has(i):Number(i>=6)===m
+}
+function toast(t){clearTimeout(timer);$('toast').textContent=t;timer=setTimeout(()=>$('toast').textContent='',2600)}
+function generate(ids){return build(ids,$('size').selectedIndex,$('lang').selectedIndex)}
+function updateFile(){$('file').href='data:text/markdown;charset=utf-8,'+encodeURIComponent($('box').value);$('file').hidden=!$('box').value.trim()||$('editor').dataset.kind!=='code';$('note').textContent=Array.from($('box').value).length+' 字符 · 编辑仅限本次预览';$('copy').disabled=!$('box').value.trim()}
+function edit(ids){
+ const i=ids[0],code=i>=6
+ $('editor').dataset.kind=code?'code':'chat'
+ $('title').textContent=ids.length>1?'合并 '+ids.length+' 条规则':rows[i][0]
+ $('example').textContent=ids.length>1?'请先检查项目已有约定，避免覆盖原文件。':'试试这样问 · '+rows[i][4]
+ $('box').value=generate(ids);updateFile();$('editor').showModal()
+}
+async function copyText(ids){
+ const value=ids?generate(ids):$('box').value
+ try{await navigator.clipboard.writeText(value);if(ids)toast('已复制 · 可以粘贴了');else $('note').textContent='已复制当前内容'}
+ catch{if(ids)edit(ids);$('box').focus();$('box').select();$('box').setSelectionRange(0,value.length);$('note').textContent='请长按选中的文字拷贝，或按 Ctrl/Cmd + C'}
+}
+function bundle(){
+ $('bundle').hidden=mode!==1&&!selected.size
+ $('bundle').disabled=!selected.size
+ $('bundle').textContent=selected.size?'合并规则 ('+selected.size+')':'勾选后合并'
+}
+function render(){
+ const q=$('q').value.trim()
+ ;['chat','code','fav'].forEach((key,i)=>$(key).setAttribute('aria-pressed',String(!q&&i===mode)))
+ const ids=rows.map((_,i)=>i).filter(i=>matches(i,mode,q))
+ $('total').textContent=(q?'全库 · ':'')+ids.length+' 条'
+ $('grid').innerHTML=ids.map(i=>{
+ const c=i>=6
+ return '<article class="'+(c?'code':'chat')+'"><div class="row"><b>'+(c?'&lt;/&gt;':'✦')+'</b><h2>'+rows[i][0]+'</h2><button class="star" data-star="'+i+'" aria-label="收藏'+rows[i][0]+'" aria-pressed="'+saved.has(i)+'">'+(saved.has(i)?'★':'☆')+'</button></div><p>'+($('lang').selectedIndex?rows[i][3]:rows[i][1])+'</p>'+(c?'<label style="padding:9px 0;cursor:pointer"><input style="min-height:0;width:17px;height:17px;vertical-align:middle" type="checkbox" data-pick="'+i+'" '+(selected.has(i)?'checked':'')+'> 加入 AGENTS.md</label>':'')+'<div class="row"><button data-edit="'+i+'">'+(c?'编辑 / 下载':'预览 / 编辑')+'</button><button class="primary" data-copy="'+i+'">复制规则</button></div></article>'
+ }).join('')||(q?'没有匹配的规则，试试更短的关键词。':'点卡片上的 ☆ 收藏常用规则。')
+ bundle()
+}
+function switchTo(i){mode=i;$('q').value='';render()}
+$('chat').onclick=()=>switchTo(0);$('code').onclick=()=>switchTo(1);$('fav').onclick=()=>switchTo(2)
+window.onhashchange=()=>switchTo(location.hash==='#codex'?1:0)
+$('lang').onchange=render;$('q').oninput=render
+$('grid').onclick=e=>{
+ const d=e.target.dataset
+ if(d.star!==undefined){
+ const i=+d.star;saved.has(i)?saved.delete(i):saved.add(i)
+ try{localStorage.setItem('rules-stars',JSON.stringify([...saved]))}catch{toast('当前浏览器只能临时收藏')}
+ render()
+ }
+ if(d.pick!==undefined){e.target.checked?selected.add(+d.pick):selected.delete(+d.pick);bundle()}
+ if(d.edit!==undefined)edit([+d.edit])
+ if(d.copy!==undefined)return copyText([+d.copy])
+}
+$('bundle').onclick=()=>edit([...selected])
+$('box').oninput=updateFile
+$('copy').onclick=()=>copyText()
+$('close').onclick=()=>$('editor').close()
 render()
-</script></html>
+</script></body></html>
