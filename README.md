@@ -1,8 +1,8 @@
 # 少问几轮 · ChatGPT & Codex Rules
 
-**[打开 V3 规则工作台](https://mjb0501218-svg.github.io/chatgpt-rules/?v=3)** · 免登录 · 72 种单条组合 · 手机与电脑
+**[打开 V3.1 规则工作台](https://mjb0501218-svg.github.io/chatgpt-rules/?v=3.1)** · 免登录 · 72 种单条组合 · 手机与电脑
 
-[Open the generator](https://mjb0501218-svg.github.io/chatgpt-rules/?v=3) and select English in the language menu for English output.
+[Open the generator](https://mjb0501218-svg.github.io/chatgpt-rules/?v=3.1) and select English in the language menu for English output.
 
 把常用的回答偏好写一次。适合在手机上直接复制，也可以按场景生成自己的版本。
 
@@ -11,6 +11,14 @@
 ```text
 先给结论，再给我能直接用的结果。简单问题尽量用三句话答完，复杂问题保留关键步骤和依据。沿用我已经给出的条件，不重复提问。只有缺少的信息会改变答案时，才一次问清关键点。可逆的小细节可以说明假设后继续。涉及风险、金额或时效时，保留必要核实和提醒。没验证的内容请明确标注。
 ```
+
+## 检查你自己的规则
+
+把原文粘贴到编辑框，展开「本地检查」。例如「禁止联网。遇到价格问题必须联网。」会触发提醒。可以合并为「只在需要核实实时价格时联网，查不到就说明原因。」
+
+检查器按中英文关键词提示联网、追问、只读与修改之间的冲突，也会提示重复句和未填写的占位符。不同条件下的指令可能兼容，请自行判断。检查器不会自动改写或上传内容。
+
+**For contributors** · Run `node check-rules.mjs` from the repository root to check 72 presets and 10 diagnostic cases. No package install is needed. Include a minimal example and the expected warning when reporting false positives.
 
 ## 按场景加一句
 
@@ -32,7 +40,7 @@ Lead with the answer. Keep simple replies to three sentences when practical. For
 
 ## Codex 项目规则
 
-**[打开 Codex 规则库](https://mjb0501218-svg.github.io/chatgpt-rules/?v=3#codex)**
+**[打开 Codex 规则库](https://mjb0501218-svg.github.io/chatgpt-rules/?v=3.1#codex)**
 
 先选主场景，再点选附加模块，编辑区会实时合并。每个组合有独立的临时草稿，刷新前请复制或下载。六个模块覆盖仓库通用规范、Bug 修复、代码审查、响应式前端、重构和测试。下载前可编辑，例如补充仓库实际使用的测试命令。
 
